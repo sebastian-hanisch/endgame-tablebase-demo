@@ -84,7 +84,7 @@ Nachprüfung gefundener, siehe Punkt 3):
 
 ## Tests
 
-53 Tests (`pytest tests/ -v`): Schachregeln (von Hand nachgerechnete Matt-/Patt-Stellungen, Turm-Fesselung,
+55 Tests (`pytest tests/ -v`): Schachregeln (von Hand nachgerechnete Matt-/Patt-Stellungen, Turm-Fesselung,
 Deckung), Retrograde-Analyse (Propagation an kleinen Ausschnitten, Abgleich aller DTM-Werte mit einer
 unabhängigen Referenz), Tablebase-Nachschlag,
 Heuristik, PDF-Export, Visualisierung, Streamlit-Rauchtests.
