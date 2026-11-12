@@ -58,7 +58,9 @@ Nachprüfung gefundener, siehe Punkt 3):
 2. **Figuren auf dem Brett kaum zu erkennen.** Reine Unicode-Schachsymbole (♔♖♚) ohne Hintergrundfarbe und
    ohne Kontrastfarbe im Text unterschieden sich auf dem karierten Brett kaum. Fix: wie bei den
    Connect4-Demos dieser Linie eine farbige Kreisscheibe je Figur (klarer Weiß/Schwarz-Kontrast) mit
-   einem fett beschrifteten Buchstaben (K/T) statt eines duennen Glyphs.
+   einem fett beschrifteten Buchstaben (K/T) statt eines duennen Glyphs. Später ersetzt: Das Brett ist jetzt
+   ein SVG im Lichess-Stil (gleiche Feldfarben, Figurensatz „cburnett“, Koordinaten in den Randfeldern,
+   Punkte auf den Zielfeldern der optimalen Züge, Ring bei einem Schlagzug); die Kreisscheiben mit K/T entfallen.
 3. **Matt-Abstände (DTM) nicht minimal.** Die erste Fassung von `solve_tablebase` vergab die DTM im Sweep
    in-place (Gauß-Seidel) und überarbeitete sie nie: die Gewinn-/Remismenge (376.868 / 22.244) war
    richtig, aber 305.220 der 376.868 Matt-Abstände waren zu groß – angezeigt wurden bis zu 50 Halbzüge
@@ -84,7 +86,7 @@ Nachprüfung gefundener, siehe Punkt 3):
 
 ## Tests
 
-55 Tests (`pytest tests/ -v`): Schachregeln (von Hand nachgerechnete Matt-/Patt-Stellungen, Turm-Fesselung,
+59 Tests (`pytest tests/ -v`): Schachregeln (von Hand nachgerechnete Matt-/Patt-Stellungen, Turm-Fesselung,
 Deckung), Retrograde-Analyse (Propagation an kleinen Ausschnitten, Abgleich aller DTM-Werte mit einer
 unabhängigen Referenz), Tablebase-Nachschlag,
 Heuristik, PDF-Export, Visualisierung, Streamlit-Rauchtests.
@@ -99,7 +101,8 @@ Heuristik, PDF-Export, Visualisierung, Streamlit-Rauchtests.
 | `eg_retrograde.py` | Retrograde-Analyse (ebenenweise) |
 | `eg_tablebase.py` | Lädt/schlägt die vorberechnete Tablebase nach |
 | `eg_evaluation.py` | Naive Heuristik, Verdikt-Texte |
-| `eg_visualization.py` | Plotly-Schachbrett und Diagramme |
+| `eg_visualization.py` | SVG-Schachbrett (Lichess-Stil) und Histogramm |
+| `eg_pieces.py` | Figuren als SVG-Pfade (König, Turm) |
 | `eg_presets.py` | Presets, Permalink, Session-Defaults |
 | `eg_pdf_export.py` | PDF-Export |
 | `tools/build_tablebase.py` | Löst die Tablebase einmalig, schreibt `eg_data/krk_tablebase.bin` |
@@ -118,6 +121,11 @@ Heuristik, PDF-Export, Visualisierung, Streamlit-Rauchtests.
   Stellungen mit ein, in denen die nicht am Zug befindliche Seite bereits im Schach steht; unser
   unabhängig nachgerechnetes längstes Matt von 16 Zügen entspricht dem in der Literatur üblichen
   KRK-Wert, den 26-Züge-Wert dieser Quelle konnten wir nicht nachvollziehen)
+
+- Schachfiguren: Satz „cburnett“ von Colin M. L. Burnett
+  ([Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces), dreifach lizenziert
+  unter BSD, GFDL und GPLv2+; hier unter der BSD-Lizenz verwendet), Pfade aus dem
+  [Lichess-Repository](https://github.com/lichess-org/lila/tree/master/public/piece/cburnett)
 
 ## Lokal ausführen
 

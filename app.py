@@ -24,7 +24,7 @@ from eg_presets import (
     sync_query_params,
 )
 from eg_tablebase import best_moves, lookup
-from eg_visualization import board_figure, dtm_histogram
+from eg_visualization import board_svg, dtm_histogram
 
 _de = format_de_number
 
@@ -69,8 +69,9 @@ board_col, info_col = st.columns([2, 1])
 
 with board_col:
     optimal_targets = {move_destination(pos, m) for m in (best_moves(pos) if not terminal else [])}
-    fig = board_figure(pos.white_king, pos.white_rook, pos.black_king, optimal_targets)
-    st.plotly_chart(fig, use_container_width=False, key="board_chart")
+    st.image(board_svg(pos.white_king, pos.white_rook, pos.black_king, optimal_targets), width=520)
+    if optimal_targets:
+        st.caption("Punkte markieren die Zielfelder der laut Tablebase optimalen Züge (Ring = Schlagzug).")
 
 with info_col:
     if terminal:

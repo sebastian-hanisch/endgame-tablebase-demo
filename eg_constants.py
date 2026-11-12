@@ -8,7 +8,6 @@ FILES = "abcdefgh"
 
 LIGHT_SQUARE = "#f0d9b5"
 DARK_SQUARE = "#b58863"
-HIGHLIGHT_SQUARE = "#7fb069"
 
 # Gemessen (tools/build_tablebase.py, einmalig): siehe README/test_claims.py.
 # Korrigiert (vom User gefunden): die Stellungsliste enthielt zunächst auch
