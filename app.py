@@ -42,6 +42,19 @@ st.markdown(
     """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/jede-stellung-geloest-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Im Endspiel König und Turm gegen König kann man für jede erlaubte Stellung ausrechnen, ob Weiß gewinnt und wie schnell. Der Rechner beginnt dafür beim Matt und geht **rückwärts**: Zuerst bekommen die Matt-Stellungen eine Null. Dann die Stellungen, aus denen Weiß in eine solche ziehen kann, und jene, aus denen Schwarz nur noch in bereits gelöste Stellungen ziehen kann. So geht es weiter, bis nichts Neues hinzukommt. Was dann ohne Zahl bleibt, ist unentschieden.
+
+Die Demo schlägt die fertige Tabelle nur noch nach und zeigt, dass die Faustregel „König heranführen“ den schnellsten Weg oft verfehlt und manchmal den Gewinn verschenkt.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/jede-stellung-geloest-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 st.caption("🎯 Schnellstart")
 preset_cols = st.columns(len(PRESETS))
 for col, name in zip(preset_cols, PRESETS):
@@ -199,6 +212,23 @@ st.markdown(
 )
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/jede-stellung-geloest-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist eine Stellung $s$ im Endspiel König und Turm gegen König samt der Seite, die am Zug ist. Gesucht ist, ob Weiß das Matt erzwingen kann, und wenn ja, in wie vielen Halbzügen bei bestem Spiel beider Seiten.
+
+| Symbol | Bedeutung |
+|---|---|
+| $s$ | Stellung: die Felder der Figuren und die Seite am Zug |
+| $s'$ | Nachfolger von $s$, also eine Stellung nach einem erlaubten Zug |
+| $\text{Züge}(s)$ | Menge aller Nachfolger von $s$ |
+| $\text{DTM}(s)$ | Zahl der Halbzüge bis zum Matt bei bestem Spiel (nur bei Sieg) |
+| $k$ | Ebene: alle Stellungen mit DTM gleich $k$ |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/jede-stellung-geloest-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
         Retrograde-Analyse ebenenweise (siehe `eg_retrograde.py`; Ebene $k$ = alle Stellungen mit DTM $k$): für jede Stellung $s$ mit
