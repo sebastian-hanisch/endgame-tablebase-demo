@@ -35,9 +35,15 @@ sondern schlägt nach, wie eine echte Tablebase.
   Matt in 16 Zügen.
 - **Eine naive Heuristik ("König heranführen, Turm ignorieren") wählt nur in 31,4 % der Fälle den
   schnellsten Weg zum Matt** (gemessen an 2.000 zufälligen Gewinnstellungen). In 62,7 % der Fälle gewinnt
-  sie noch, aber langsamer. **In 6,0 % der Fälle verschenkt sie den bewiesenen Sieg komplett** (der Zug
-  führt in eine Remis-Stellung) – Königsabstand allein ist keine verlässliche Faustregel, der Turm muss
-  aktiv mitgedacht werden.
+  sie noch, aber langsamer. **In 6,0 % der Fälle (119 Stellungen) verschenkt sie den bewiesenen Sieg
+  komplett** (der Zug führt in eine Remis-Stellung). In 117 dieser 119 Fälle stand der Turm schon vor dem
+  Zug ungedeckt neben dem schwarzen König, und die Regel hat ihn stehen lassen; einmal verlässt der König
+  die Deckung des Turms, einmal ist es Patt. Königsabstand allein ist keine verlässliche Faustregel, der
+  Turm muss aktiv mitgedacht werden.
+- **Die Anteile hängen an der Gleichstandsregel.** Unter Zügen mit gleichem Königsabstand nimmt die
+  Faustregel den ersten der Liste, Königszüge stehen vorn; den Turm zieht sie in keiner der 2.000
+  Stellungen. Je nach Wahl unter diesen Zügen wären 14,75 bis 63,75 % optimal und 5,1 bis 11,15 %
+  verschenkt (bester bzw. schlechtester Zug unter den gleich guten, je Stellung gewählt).
 
 ## Befunde und Korrekturen gegenüber dem Plan
 
@@ -75,6 +81,8 @@ Nachprüfung gefundener, siehe Punkt 3):
 
 ## Ehrliche Grenzen
 
+- **Rochade und 50-Züge-Regel sind nicht modelliert;** ausgewertet wird nur die Stellung, ohne
+  Vorgeschichte.
 - **Nur dieses eine Endspiel.** Eine vollständige Schach-Tablebase (mit Bauern, mehr Figuren) ist um viele
   Größenordnungen größer – echte 7-Steine-Tablebases brauchen Terabytes.
 - **Die Heuristik ist bewusst naiv**, um einen klaren Kontrast zu zeigen – reale KRK-Engines nutzen
@@ -86,7 +94,7 @@ Nachprüfung gefundener, siehe Punkt 3):
 
 ## Tests
 
-59 Tests (`pytest tests/ -v`): Schachregeln (von Hand nachgerechnete Matt-/Patt-Stellungen, Turm-Fesselung,
+61 Tests (`pytest tests/ -v`): Schachregeln (von Hand nachgerechnete Matt-/Patt-Stellungen, Turm-Fesselung,
 Deckung), Retrograde-Analyse (Propagation an kleinen Ausschnitten, Abgleich aller DTM-Werte mit einer
 unabhängigen Referenz), Tablebase-Nachschlag,
 Heuristik, PDF-Export, Visualisierung, Streamlit-Rauchtests.
@@ -115,7 +123,12 @@ Heuristik, PDF-Export, Visualisierung, Streamlit-Rauchtests.
 
 ## Quellen
 
-- [Endgame tablebase – Wikipedia](https://en.wikipedia.org/wiki/Endgame_tablebase)
+- [Endgame tablebase – Wikipedia](https://en.wikipedia.org/wiki/Endgame_tablebase) (Ströhleins
+  Dissertation von 1970 behandelt unter anderem König und Turm gegen König)
+- [Wu, Beal: A Memory Efficient Retrograde Algorithm and Its Application To Chinese Chess
+  Endgames](https://library.slmath.org/books/Book42/files/wu.pdf) (ordnet Ströhlein 1970 und
+  Thompson 1986, „Retrograde Analysis of Certain Endgames“, ICCA Journal 9(3), ein; die beiden
+  Originale sind hier nicht gelesen)
 - [The Endgames KRK and KQK](https://sites.google.com/site/jmptidcott2/KRK-KQK) (nennt 447.888 legale
   Stellungen und ein längstes Matt von 26 Zügen – die dortige Zählung schließt offenbar, anders als hier,
   Stellungen mit ein, in denen die nicht am Zug befindliche Seite bereits im Schach steht; unser

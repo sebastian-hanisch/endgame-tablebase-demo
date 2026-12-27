@@ -166,9 +166,15 @@ st.plotly_chart(
 )
 st.warning(
     "**Ehrlicher Befund:** die Faustregel findet den schnellsten Weg nur in 31,4 % der Fälle - "
-    "und in 6,0 % der Fälle verschenkt sie den bewiesenen Sieg komplett (der Zug führt in eine "
-    "Remis-Stellung, weil der Turm dabei seine Kontrolle verliert). Königsabstand allein ist keine "
-    "verlässliche Heuristik für dieses Endspiel - der Turm muss aktiv mitgedacht werden."
+    "und in 6,0 % der Fälle (119 Stellungen) verschenkt sie den bewiesenen Sieg komplett (der Zug führt in eine "
+    "Remis-Stellung). In 117 dieser 119 Fälle stand der Turm schon vor dem Zug ungedeckt neben dem schwarzen König, "
+    "und die Regel hat ihn stehen lassen; einmal verlässt der König die Deckung des Turms, einmal ist es Patt. "
+    "Königsabstand allein ist keine verlässliche Heuristik für dieses Endspiel - der Turm muss aktiv mitgedacht werden."
+)
+st.caption(
+    "Diese Anteile hängen an der Gleichstandsregel: Unter Zügen mit gleichem Königsabstand nimmt die Faustregel den "
+    "ersten der Liste, und Königszüge stehen vorn (den Turm zieht sie in keiner der 2.000 Stellungen). Je nach Wahl "
+    "unter diesen Zügen wären 14,75 bis 63,75 % optimal und 5,1 bis 11,15 % verschenkt."
 )
 
 st.subheader("🔬 Wie verteilen sich die Matt-Abstände?")
@@ -208,6 +214,7 @@ st.markdown(
       einfaches, leicht widerlegbares Beispiel gewählt.
     - **Die Tablebase liegt vollständig im Arbeitsspeicher** (1 MB) - bei mehr Figuren wäre das nicht mehr
       möglich, echte Tablebases werden von der Festplatte nachgeladen.
+    - **Rochade und 50-Züge-Regel sind nicht modelliert** - ausgewertet wird nur die Stellung, ohne Vorgeschichte.
     """
 )
 
@@ -238,8 +245,8 @@ with st.expander("📐 Mathematische Formulierung"):
         \text{DTM}(s) =
         \begin{cases}
         0 & s \text{ ist Matt} \\
-        1 + \min_{s'} \text{DTM}(s') & \text{Weiß am Zug, mindestens ein } s' \text{ ist Sieg} \\
-        1 + \max_{s'} \text{DTM}(s') & \text{Schwarz am Zug, ALLE } s' \text{ sind Sieg für Weiß} \\
+        1 + \min_{s' \text{ Sieg}} \text{DTM}(s') & \text{Weiß am Zug, mindestens ein } s' \text{ ist Sieg} \\
+        1 + \max_{s'} \text{DTM}(s') & \text{Schwarz am Zug, es gibt ein } s' \text{ und ALLE } s' \text{ sind Sieg für Weiß} \\
         \text{Remis} & \text{sonst (Patt, Turm geschlagen, oder Schwarz kann ausweichen)}
         \end{cases}
         $$

@@ -6,8 +6,8 @@ import random
 import pytest
 
 import eg_constants as C
-from eg_chess import WHITE, Position, is_legal_position
-from eg_evaluation import heuristic_move
+from eg_chess import WHITE, Position, is_legal_position, is_terminal, kings_adjacent, legal_moves
+from eg_evaluation import chebyshev_distance, heuristic_move
 from eg_tablebase import best_moves, lookup
 
 
@@ -56,7 +56,7 @@ def test_legal_positions_children_are_always_legal():
     assert checked > 1000
 
 
-def test_readme_heuristic_agreement_rate():
+def _winning_sample():
     rng = random.Random(7)
     sample = []
     while len(sample) < 2000:
@@ -69,7 +69,11 @@ def test_readme_heuristic_agreement_rate():
         if lookup(pos).result != "win":
             continue
         sample.append(pos)
+    return sample
 
+
+def test_readme_heuristic_agreement_rate():
+    sample = _winning_sample()
     optimal = worsened = allowed_draw = 0
     for pos in sample:
         h_move = heuristic_move(pos)
@@ -87,3 +91,38 @@ def test_readme_heuristic_agreement_rate():
     assert optimal == 627
     assert worsened == 1254
     assert allowed_draw == 119
+
+
+def test_readme_why_the_rule_gives_away_the_win():
+    """117 von 119 Fällen: Turm stand schon vorher ungedeckt neben dem schwarzen König und blieb stehen."""
+    hanging_before = king_leaves = stalemate = rook_moves = 0
+    for pos in _winning_sample():
+        child = heuristic_move(pos)
+        rook_moves += child.white_rook != pos.white_rook
+        if lookup(child).result != "draw":
+            continue
+        if is_terminal(child) == (True, "patt"):
+            stalemate += 1
+        elif kings_adjacent(pos.black_king, pos.white_rook) and not kings_adjacent(pos.white_king, pos.white_rook):
+            hanging_before += child.white_rook == pos.white_rook
+        else:
+            assert kings_adjacent(pos.white_king, pos.white_rook) and not kings_adjacent(child.white_king, child.white_rook)
+            king_leaves += 1
+    assert (hanging_before, king_leaves, stalemate) == (117, 1, 1)
+    assert rook_moves == 0
+
+
+def test_readme_the_shares_depend_on_the_tie_rule():
+    best_opt = worst_opt = fewest_draws = most_draws = 0
+    for pos in _winning_sample():
+        children = legal_moves(pos)
+        nearest = min(chebyshev_distance(c.white_king, c.black_king) for c in children)
+        ties = [c for c in children if chebyshev_distance(c.white_king, c.black_king) == nearest]
+        optimal = best_moves(pos)
+        draws = [lookup(c).result == "draw" for c in ties]
+        best_opt += any(c in optimal for c in ties)
+        worst_opt += all(c in optimal for c in ties)
+        fewest_draws += all(draws)
+        most_draws += any(draws)
+    assert (100 * worst_opt / 2000, 100 * best_opt / 2000) == (14.75, 63.75)
+    assert (100 * fewest_draws / 2000, 100 * most_draws / 2000) == (5.1, 11.15)
